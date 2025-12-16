@@ -1,0 +1,114 @@
+ALGORITHM Algorithme SommeElementsDistincts
+VAR
+    
+Entrée : 
+    T1 : tableau d'entiers
+    T2 : tableau d'entiers
+Sortie :
+    somme : entier
+    
+BEGIN
+    
+Début
+    somme ← 0
+
+    Pour chaque élément x dans T1 faire
+        Si x n’est pas dans T2 alors
+            somme ← somme + x
+        FinSi
+    FinPour
+
+    Pour chaque élément y dans T2 faire
+        Si y n’est pas dans T1 alors
+            somme ← somme + y
+        FinSi
+    FinPour
+
+    Afficher somme
+Fin
+
+END
+
+ALGORITHM Procédure dot_product(v1, v2, n, ps)
+VAR
+    i : entier
+BEGIN
+    
+Début
+    ps ← 0
+    Pour i ← 1 à n faire
+        ps ← ps + v1[i] * v2[i]
+    FinPour
+FinProcédure
+
+END
+
+ALGORITHM Algorithme TestOrthogonalite
+VAR
+    n, k, i : entiers
+    v1, v2 : tableaux de réels
+    ps : réel
+BEGIN
+
+Début
+    Lire k   // nombre de couples de vecteurs
+
+    Pour i ← 1 à k faire
+        Lire n
+        Lire v1[1..n]
+        Lire v2[1..n]
+
+        Appeler dot_product(v1, v2, n, ps)
+
+        Si ps = 0 alors
+            Afficher "Vecteurs orthogonaux"
+        Sinon
+            Afficher "Vecteurs non orthogonaux"
+        FinSi
+    FinPour
+Fin
+
+END
+
+ALGORITHM Fonction dot_product(v1, v2, n) : réel
+VAR
+    i : entier
+    ps : réel
+BEGIN
+
+Début
+    ps ← 0
+    Pour i ← 1 à n faire
+        ps ← ps + v1[i] * v2[i]
+    FinPour
+    Retourner ps
+FinFonction
+
+END
+
+ALGORITHM Algorithme TestOrthogonalite_Fonction
+VAR
+    n, k, i : entiers
+    v1, v2 : tableaux de réels
+    ps : réel
+BEGIN
+
+Début
+    Lire k
+
+    Pour i ← 1 à k faire
+        Lire n
+        Lire v1[1..n]
+        Lire v2[1..n]
+
+        ps ← dot_product(v1, v2, n)
+
+        Si ps = 0 alors
+            Afficher "Vecteurs orthogonaux"
+        Sinon
+            Afficher "Vecteurs non orthogonaux"
+        FinSi
+    FinPour
+Fin
+
+END
